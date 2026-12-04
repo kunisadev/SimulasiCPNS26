@@ -1785,6 +1785,15 @@
       document.getElementById("start-screen").style.display = "block";
     });
 
+    // Auto-isi Token & Nama jika pembeli datang dari halaman sukses.html
+    const incomingParams = new URLSearchParams(window.location.search);
+    if (incomingParams.get("token")) {
+      document.getElementById("access-token").value = incomingParams.get("token").toUpperCase();
+    }
+    if (incomingParams.get("nama")) {
+      document.getElementById("participant-name").value = incomingParams.get("nama");
+    }
+
     restoreSessionOnLoad();
   </script>
 </body>
