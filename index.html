@@ -53,6 +53,103 @@
       z-index: 60;
     }
 
+    .rank-highlight-box {
+      background: linear-gradient(135deg, #092744, #0f3d68);
+      color: #ffffff;
+      border-radius: 10px;
+      padding: 13px 15px;
+      margin-bottom: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 3px 10px rgba(15, 61, 104, 0.16);
+    }
+
+    .rank-badge-num {
+      font-size: 23px;
+      font-weight: 800;
+      color: #fde047;
+      line-height: 1.15;
+    }
+
+    .rank-note-box {
+      font-size: 11.5px;
+      background: rgba(255, 255, 255, 0.12);
+      padding: 7px 10px;
+      border-radius: 7px;
+      max-width: 280px;
+      line-height: 1.4;
+    }
+
+    .leaderboard-card {
+      margin-bottom: 16px;
+      padding: 14px;
+    }
+
+    .lb-scroll-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      margin-top: 8px;
+    }
+
+    .lb-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+      white-space: nowrap;
+    }
+
+    .lb-table th, .lb-table td {
+      padding: 7px 8px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+
+    .lb-table th {
+      background: #f8fafc;
+      color: var(--primary-dark);
+      font-weight: 700;
+    }
+
+    .lb-row-me {
+      background: #eff6ff;
+      font-weight: 700;
+    }
+
+    /* Penyesuaian khusus layar HP kecil */
+    @media (max-width: 640px) {
+      .rank-highlight-box {
+        padding: 11px 13px;
+        gap: 8px;
+      }
+
+      .rank-badge-num {
+        font-size: 19px;
+      }
+
+      .rank-note-box {
+        max-width: 100%;
+        width: 100%;
+        font-size: 11px;
+        padding: 6px 9px;
+      }
+
+      .leaderboard-card {
+        padding: 12px;
+      }
+
+      .lb-table {
+        font-size: 11.5px;
+      }
+
+      .lb-table th, .lb-table td {
+        padding: 6px 6px;
+      }
+    }
+
     .brand {
       display: flex;
       align-items: center;
@@ -994,6 +1091,43 @@
       </div>
 
       <div class="score-cards">
+        <!-- KARTU TANDA PERINGKAT PESERTA -->
+        <div id="rank-box" class="rank-highlight-box" style="display: none;">
+          <div>
+            <div style="font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.5px; color: #bae6fd; font-weight: 700;">
+              Peringkat Sementara Anda
+            </div>
+            <div class="rank-badge-num" id="rank-display">#-</div>
+            <div style="font-size: 11.5px; color: #e2e8f0; margin-top: 2px;" id="rank-total-info">
+              Menghitung posisi dari seluruh peserta...
+            </div>
+          </div>
+          <div class="rank-note-box">
+            Urutan peringkat dihitung berdasarkan kelulusan <strong>Passing Grade</strong>, Total Skor, lalu nilai TKP, TIU, dan TWK.
+          </div>
+        </div>
+  
+        <!-- TABEL TOP 10 KLASEMEN -->
+        <div id="leaderboard-section" class="card leaderboard-card" style="display: none;">
+          <h3 style="font-size: 14.5px; color: var(--primary-dark);">Klasemen Top 10 Peserta Terbaik</h3>
+          <div class="lb-scroll-wrap">
+            <table class="lb-table">
+              <thead>
+                <tr>
+                  <th>Rank</th>
+                  <th>Nama Peserta</th>
+                  <th>Formasi</th>
+                  <th>TWK</th>
+                  <th>TIU</th>
+                  <th>TKP</th>
+                  <th>Total</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="leaderboard-body"></tbody>
+            </table>
+          </div>
+        </div>
         <div class="score-card">
           <h4>TWK (PG: 65)</h4>
           <div class="big-num" id="score-twk">0</div>
@@ -1419,7 +1553,7 @@
     }
 
     async function sendScoreToGoogleSheets(payload) {
-      setSyncBadgeState("sending", "Mengirim nilai & mengunci token di server...");
+      setSyncBadgeState("sending", "Mengirim nilai & menghitung peringkat...");
       const params = new URLSearchParams(payload);
       const targetUrl = `${WEB_APP_URL}?${params.toString()}`;
 
@@ -1427,7 +1561,8 @@
         const resp = await fetch(targetUrl, { method: "GET", cache: "no-store" });
         const data = await resp.json();
         if (data && data.status === "success") {
-          setSyncBadgeState("success", "✓ Data berhasil terkirim ke Google Sheets");
+          setSyncBadgeState("success", "✓ Data terkirim & peringkat diperbarui");
+          renderRankingUI(data);
         } else {
           setSyncBadgeState("error", "✕ Gagal menyimpan. Ketuk Kirim Ulang.");
         }
@@ -1438,6 +1573,40 @@
         } catch (e2) {
           setSyncBadgeState("error", "✕ Koneksi terputus. Ketuk Kirim Ulang.");
         }
+      }
+    }
+
+    function renderRankingUI(data) {
+      if (!data || !data.rank) return;
+
+      const rankBox = document.getElementById("rank-box");
+      const rankDisplay = document.getElementById("rank-display");
+      const rankInfo = document.getElementById("rank-total-info");
+
+      rankDisplay.textContent = `Peringkat #${data.rank}`;
+      rankInfo.textContent = `Dari total ${data.totalPeserta} peserta yang telah menyelesaikan simulasi ini`;
+      rankBox.style.display = "flex";
+
+      if (Array.isArray(data.leaderboard) && data.leaderboard.length > 0) {
+        const tbody = document.getElementById("leaderboard-body");
+        tbody.innerHTML = "";
+        data.leaderboard.forEach((row) => {
+          const medal = row.rank === 1 ? "🥇 " : row.rank === 2 ? "🥈 " : row.rank === 3 ? "🥉 " : "";
+          const tr = document.createElement("tr");
+          if (row.isMe) tr.className = "lb-row-me";
+          tr.innerHTML = `
+            <td>${medal}#${row.rank}</td>
+            <td>${row.nama} ${row.isMe ? "(Anda)" : ""}</td>
+            <td>${row.formasi}</td>
+            <td>${row.twk}</td>
+            <td>${row.tiu}</td>
+            <td>${row.tkp}</td>
+            <td><strong>${row.total}</strong></td>
+            <td><span class="pg-status ${row.status === "LULUS PG" ? "pg-pass" : "pg-fail"}">${row.status}</span></td>
+          `;
+          tbody.appendChild(tr);
+        });
+        document.getElementById("leaderboard-section").style.display = "block";
       }
     }
 
