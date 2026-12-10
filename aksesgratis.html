@@ -337,7 +337,8 @@
       let generatedCode = "";
 
       try {
-        const url = `${WEB_APP_URL}?action=create_code&paket=${encodeURIComponent(PAKET_DEFAULT)}&email=${encodeURIComponent(email)}&note=${encodeURIComponent("AksesGratis:" + fullName)}`;
+        const url = `${WEB_APP_URL}?action=create_code&paket=${encodeURIComponent(PAKET_DEFAULT)}&nama=${encodeURIComponent(fullName)}&email=${encodeURIComponent(email)}&note=${encodeURIComponent("AksesGratis")}`;
+        /*const url = `${WEB_APP_URL}?action=create_code&paket=${encodeURIComponent(PAKET_DEFAULT)}&email=${encodeURIComponent(email)}&note=${encodeURIComponent("AksesGratis:" + fullName)}`; */
         const resp = await fetch(url, { method: "GET", cache: "no-store" });
         const data = await resp.json();
 
