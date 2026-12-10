@@ -294,7 +294,7 @@
 
   <script>
     const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxkboCsTstBIghkP9AGjm4k4LuW16jjinU9CN99w0uubUnprXJvcUuO8OSailuLWsClGw/exec";
-    const SIMULASI_PAGE_URL = "./index.html";
+    const SIMULASI_PAGE_URL = "https://kunisadev.github.io/SimulasiCPNS26/";
     const PAKET_DEFAULT = "paket1";
 
     function generateFallbackCode(prefix = "SKD26") {
@@ -368,11 +368,22 @@
         generatedCode = generateFallbackCode("SKD26");
       }
 
-      const simUrl = `${SIMULASI_PAGE_URL}?token=${encodeURIComponent(generatedCode)}&nama=${encodeURIComponent(fullName)}`;
+      const separator = SIMULASI_PAGE_URL.includes("?") ? "&" : "?";
+      const paketParam = typeof selectedPaket !== "undefined" && selectedPaket
+        ? `&paket=${encodeURIComponent(selectedPaket)}`
+        : "";
+      const simUrl = `${SIMULASI_PAGE_URL}${separator}token=${encodeURIComponent(generatedCode)}&nama=${encodeURIComponent(fullName)}${paketParam}`;
+
       document.getElementById("generated-code-text").textContent = generatedCode;
       document.getElementById("generated-meta").textContent = `Terdaftar untuk ${fullName} (${email})`;
       document.getElementById("btn-go-exam").setAttribute("href", simUrl);
       document.getElementById("result-box").style.display = "block";
+
+      /* const simUrl = `${SIMULASI_PAGE_URL}?token=${encodeURIComponent(generatedCode)}&nama=${encodeURIComponent(fullName)}`;
+      document.getElementById("generated-code-text").textContent = generatedCode;
+      document.getElementById("generated-meta").textContent = `Terdaftar untuk ${fullName} (${email})`;
+      document.getElementById("btn-go-exam").setAttribute("href", simUrl);
+      document.getElementById("result-box").style.display = "block"; */
 
       btn.disabled = false;
       btn.textContent = "Generate Kode Gratis";
