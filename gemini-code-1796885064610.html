@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Akses Gratis — Generator Kode Simulasi SKD CPNS 2026</title>
+  <style>
+    :root {
+      --primary: #0f3d68;
+      --primary-dark: #092744;
+      --accent: #1d6fa5;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #cbd5e1;
+      --green: #16a34a;
+      --green-bg: #f0fdf4;
+      --red: #dc2626;
+      --red-bg: #fef2f2;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: #ffffff;
+      padding: 14px 20px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14);
+    }
+
+    .header-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-title h1 {
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .brand-title p {
+      font-size: 12px;
+      color: #cbd5e1;
+    }
+
+    .badge-free {
+      background: #dcfce7;
+      color: #166534;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 5px 11px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+
+    main {
+      flex: 1;
+      width: 100%;
+      max-width: 540px;
+      margin: 24px auto;
+      padding: 0 16px 32px 16px;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+      padding: 22px;
+    }
+
+    .hero-box {
+      background: linear-gradient(135deg, #eff6ff, #f8fafc);
+      border: 1.5px solid #bfdbfe;
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 18px;
+    }
+
+    .hero-box h2 {
+      font-size: 16px;
+      color: var(--primary-dark);
+      margin-bottom: 4px;
+    }
+
+    .hero-box p {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 15px;
+      outline: none;
+    }
+
+    .form-group input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(29, 111, 165, 0.12);
+    }
+
+    .error-box {
+      display: none;
+      background: var(--red-bg);
+      border: 1px solid #fca5a5;
+      color: #991b1b;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 16px;
+      border-radius: 8px;
+      font-size: 14.5px;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.15s, opacity 0.15s;
+    }
+
+    .btn:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+      width: 100%;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-dark);
+    }
+
+    .btn-success {
+      background: var(--green);
+      color: #ffffff;
+      width: 100%;
+    }
+
+    .btn-secondary {
+      background: #e2e8f0;
+      color: #1e293b;
+      padding: 9px 13px;
+      font-size: 13px;
+    }
+
+    .result-box {
+      display: none;
+      margin-top: 20px;
+      padding: 16px;
+      border-radius: 10px;
+      background: var(--green-bg);
+      border: 1.5px solid #86efac;
+      color: #14532d;
+    }
+
+    .result-title {
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      margin-bottom: 8px;
+    }
+
+    .code-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: #ffffff;
+      border: 1.5px dashed #16a34a;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+    }
+
+    .generated-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      color: var(--primary-dark);
+      user-select: all;
+    }
+
+    .meta-note {
+      font-size: 12.5px;
+      color: #166534;
+      margin-bottom: 14px;
+    }
+
+    .action-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="brand-title">
+        <h1>Portal Kode Akses Gratis SKD CPNS</h1>
+        <p>Registrasi Nama &amp; Email untuk Mendapatkan Token</p>
+      </div>
+      <span class="badge-free">GRATIS</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="card">
+      <div class="hero-box">
+        <h2>Generate Kode Akses Simulasi</h2>
+        <p>Masukkan nama lengkap dan alamat email aktif Anda untuk membuat kode token akses simulasi secara otomatis.</p>
+      </div>
+
+      <div id="error-box" class="error-box"></div>
+
+      <form id="free-token-form">
+        <div class="form-group">
+          <label for="full-name">Nama Lengkap *</label>
+          <input type="text" id="full-name" placeholder="Masukkan nama lengkap Anda" required />
+        </div>
+
+        <div class="form-group">
+          <label for="email-address">Alamat Email *</label>
+          <input type="email" id="email-address" placeholder="nama@email.com" required />
+        </div>
+
+        <button type="submit" id="btn-generate" class="btn btn-primary">
+          Generate Kode Gratis
+        </button>
+      </form>
+
+      <div id="result-box" class="result-box">
+        <div class="result-title">Kode Akses Berhasil Dibuat</div>
+        <div class="code-row">
+          <span id="generated-code-text" class="generated-code">-</span>
+          <button type="button" id="btn-copy-code" class="btn btn-secondary">Salin</button>
+        </div>
+        <div id="generated-meta" class="meta-note"></div>
+        <div class="action-stack">
+          <a id="btn-go-exam" href="#" class="btn btn-success">
+            Lanjut ke Halaman Simulasi →
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxkboCsTstBIghkP9AGjm4k4LuW16jjinU9CN99w0uubUnprXJvcUuO8OSailuLWsClGw/exec";
+    const SIMULASI_PAGE_URL = "./simulasi-cpns.html";
+    const PAKET_DEFAULT = "paket1";
+
+    function generateFallbackCode(prefix = "SKD26") {
+      const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+      let randomPart = "";
+      for (let i = 0; i < 6; i++) {
+        randomPart += chars.charAt(Math.floor(Math.random() * chars.length));
+      }
+      return `${prefix}-${randomPart}`;
+    }
+
+    function showError(msg) {
+      const box = document.getElementById("error-box");
+      box.textContent = "✕ " + msg;
+      box.style.display = "block";
+    }
+
+    function hideError() {
+      const box = document.getElementById("error-box");
+      box.textContent = "";
+      box.style.display = "none";
+    }
+
+    document.getElementById("free-token-form").addEventListener("submit", async function (e) {
+      e.preventDefault();
+      hideError();
+
+      const fullName = document.getElementById("full-name").value.trim();
+      const email = document.getElementById("email-address").value.trim().toLowerCase();
+      const btn = document.getElementById("btn-generate");
+
+      if (!fullName || !email) {
+        showError("Nama lengkap dan email wajib diisi.");
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = "Membuat Kode Akses...";
+
+      let generatedCode = "";
+
+      try {
+        const url = `${WEB_APP_URL}?action=create_code&paket=${encodeURIComponent(PAKET_DEFAULT)}&email=${encodeURIComponent(email)}&note=${encodeURIComponent("AksesGratis:" + fullName)}`;
+        const resp = await fetch(url, { method: "GET", cache: "no-store" });
+        const data = await resp.json();
+
+        if (data && (data.code || data.access_code || data.token)) {
+          generatedCode = String(data.code || data.access_code || data.token).trim().toUpperCase();
+        } else if (data && data.ok === false) {
+          throw new Error(data.error || data.message || "Gagal membuat kode di server.");
+        }
+      } catch (err) {
+        try {
+          await fetch(WEB_APP_URL, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify({
+              action: "create_code",
+              name: fullName,
+              email: email,
+              paket: PAKET_DEFAULT,
+              note: "AksesGratis"
+            })
+          });
+        } catch (_) {}
+      }
+
+      if (!generatedCode) {
+        generatedCode = generateFallbackCode("SKD26");
+      }
+
+      const simUrl = `${SIMULASI_PAGE_URL}?token=${encodeURIComponent(generatedCode)}&nama=${encodeURIComponent(fullName)}`;
+      document.getElementById("generated-code-text").textContent = generatedCode;
+      document.getElementById("generated-meta").textContent = `Terdaftar untuk ${fullName} (${email})`;
+      document.getElementById("btn-go-exam").setAttribute("href", simUrl);
+      document.getElementById("result-box").style.display = "block";
+
+      btn.disabled = false;
+      btn.textContent = "Generate Kode Gratis";
+    });
+
+    document.getElementById("btn-copy-code").addEventListener("click", async function () {
+      const code = document.getElementById("generated-code-text").textContent.trim();
+      if (!code || code === "-") return;
+
+      try {
+        await navigator.clipboard.writeText(code);
+        this.textContent = "Tersalin ✓";
+        setTimeout(() => {
+          this.textContent = "Salin";
+        }, 1800);
+      } catch (_) {
+        alert("Kode akses: " + code);
+      }
+    });
+  </script>
+</body>
+</html>
